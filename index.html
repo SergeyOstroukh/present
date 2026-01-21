@@ -174,6 +174,10 @@
     .track-block.suppliers { background: #e5a442; color: #0f1419; }
     .track-block.delay { box-shadow: 0 0 0 2px var(--danger); }
 
+    .track--double .track-bar { height: 36px; }
+    .track--double .track-block { height: 14px; top: 2px; }
+    .track--double .track-block.row2 { top: 20px; }
+
     .section-title { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: var(--text); }
 
     /* Волны план/факт */
@@ -275,20 +279,21 @@
         </div>
       </div>
 
-      <div class="track">
+      <div class="track track--double">
         <span class="track-label">Склад</span>
         <div class="track-bar">
-          <div class="track-block sklad" style="left:8.33%; width:25%;">Подготовка к 1-й волне</div>
-          <div class="track-block sklad" style="left:33.33%; width:25%;">1-я волна + опт на сегодня</div>
-          <div class="track-block sklad" style="left:58.33%; width:25%;">2-я волна, партнёры</div>
-          <div class="track-block suppliers" style="left:66.67%; width:8.33%;">Приём от поставщиков</div>
+          <div class="track-block sklad" style="left:8.33%; width:25%;" title="Подготовка для отгрузки 1-й волны, партнёров, ПВЗ">1-я волна, партнёры, ПВЗ</div>
+          <div class="track-block docs" style="left:33.33%; width:5%;" title="Сборка путевых листов 12–12:30">Путевые</div>
+          <div class="track-block sklad" style="left:37.5%; width:20.83%;">2-я волна</div>
+          <div class="track-block rf row2" style="left:37.5%; width:45.83%;" title="Приемка из РФ и от поставщиков">Приём РФ и поставщ. 12:30–18</div>
+          <div class="track-block sklad" style="left:75%; width:8.33%;" title="Добавляется подготовка ПВЗ и другие отгрузки">ПВЗ и др. 17–18</div>
         </div>
       </div>
 
       <div class="track">
         <span class="track-label">Приём из РФ</span>
         <div class="track-bar">
-          <div class="track-block rf" style="left:33.33%; width:50%;">Приём товаров 12–18</div>
+          <div class="track-block rf" style="left:37.5%; width:45.83%;">Приём РФ и от поставщиков 12:30–18</div>
         </div>
       </div>
 
