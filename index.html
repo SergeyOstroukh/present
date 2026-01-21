@@ -16,16 +16,12 @@
       --text-muted: #8b949e;
       --accent: #58a6ff;
       --danger: #f85149;
-      --warning: #d29922;
-      --success: #3fb950;
       --optoviy: #a371f7;
       --sklad: #39c5cf;
       --docs: #f0883e;
       --rf: #db61a2;
       --waves: #7ee787;
       --drivers: #6cb6ff;
-      --suppliers: #e5a442;
-      --overload: rgba(248, 81, 73, 0.35);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,146 +34,156 @@
       overflow-x: hidden;
     }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
 
-    header { text-align: center; margin-bottom: 2rem; padding: 1.5rem 0; }
-
+    header { text-align: center; margin-bottom: 1.5rem; }
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
       background: linear-gradient(135deg, var(--accent), var(--sklad));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem; }
 
-    .subtitle { color: var(--text-muted); font-size: 1rem; }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      margin-bottom: 1.5rem;
-      padding: 1rem 1.25rem;
+    /* Краткое резюме */
+    .teaser {
       background: var(--surface);
       border-radius: 12px;
-      font-size: 0.8rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border-left: 4px solid var(--danger);
     }
 
-    .legend-item { display: flex; align-items: center; gap: 0.5rem; }
-    .legend-dot { width: 11px; height: 11px; border-radius: 3px; }
+    .teaser strong { color: #fff; }
+
+    /* === БЛОК 1: Три узких места === */
+    .hot-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
 
     .timeline-wrap {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 1.5rem 1.75rem;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
       margin-bottom: 1.5rem;
       border: 1px solid rgba(255,255,255,0.06);
     }
 
-    .timeline-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
     .time-axis {
       display: flex;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
-
     .time-axis span { flex: 1; text-align: center; min-width: 0; }
+
+    /* Узкие места — одна высокая полоса, 3 красных блока */
+    .hot-bar {
+      height: 52px;
+      border-radius: 8px;
+      position: relative;
+      background: var(--surface2);
+    }
+
+    .hot-block {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .hot-block .sub { font-size: 0.7rem; font-weight: 400; opacity: 0.95; margin-top: 1px; }
+
+    /* === БЛОК 2: Кто что делает === */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
     .track {
       display: flex;
       align-items: center;
-      margin-bottom: 0.6rem;
-      min-height: 32px;
+      margin-bottom: 0.5rem;
+      min-height: 38px;
     }
 
     .track-label {
-      width: 155px;
+      width: 170px;
       flex-shrink: 0;
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      color: var(--text);
     }
 
     .track-bar {
       flex: 1;
-      height: 26px;
+      height: 30px;
       border-radius: 6px;
       position: relative;
-      overflow: visible;
       background: var(--surface2);
     }
 
     .track-block {
       position: absolute;
       height: 100%;
-      border-radius: 4px;
+      border-radius: 5px;
       top: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      white-space: nowrap;
-      transition: all 0.25s ease;
-      padding: 0 4px;
+      text-align: center;
+      padding: 0 6px;
+      transition: filter 0.2s;
     }
 
-    .track-block:hover { filter: brightness(1.12); z-index: 3; }
+    .track-block:hover { filter: brightness(1.1); z-index: 2; }
 
     .track-block.optoviy { background: var(--optoviy); color: #fff; }
     .track-block.sklad { background: var(--sklad); color: #0f1419; }
     .track-block.docs { background: var(--docs); color: #fff; }
     .track-block.rf { background: var(--rf); color: #fff; }
-    .track-block.wave { background: var(--waves); color: #0f1419; border: 2px dashed rgba(0,0,0,0.25); }
     .track-block.drivers { background: var(--drivers); color: #0f1419; }
-    .track-block.suppliers { background: var(--suppliers); color: #0f1419; }
+    .track-block.wave { background: var(--waves); color: #0f1419; }
+    .track-block.suppliers { background: #e5a442; color: #0f1419; }
     .track-block.delay { box-shadow: 0 0 0 2px var(--danger); }
-    .track-block.overload {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--danger),
-        var(--danger) 2px,
-        rgba(248,81,73,0.5) 2px,
-        rgba(248,81,73,0.5) 4px
-      );
-      color: #fff;
-      font-size: 0.6rem;
-    }
 
-    .problems { margin-top: 2.5rem; }
-    .problems h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--danger); }
+    .section-title { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: var(--text); }
 
-    .problem-card {
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 0.75rem;
-      border-left: 4px solid var(--danger);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    .problem-card .time { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
-
+    /* Волны план/факт */
     .waves-comparison {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
     }
-
-    @media (max-width: 700px) { .waves-comparison { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .waves-comparison { grid-template-columns: 1fr; } }
 
     .waves-box {
       background: var(--surface);
@@ -185,13 +191,24 @@
       padding: 1.25rem;
       border: 1px solid rgba(255,255,255,0.06);
     }
-
-    .waves-box h3 { font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
-    .wave-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
-    .wave-time { font-family: 'JetBrains Mono', monospace; width: 3.2em; color: var(--waves); }
+    .waves-box h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .wave-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .wave-time { font-family: 'JetBrains Mono', monospace; width: 3.5em; color: var(--waves); }
     .wave-row.fact .wave-time { color: var(--danger); }
 
-    .section-title { font-size: 1rem; color: var(--text-muted); margin: 1.5rem 0 0.75rem; }
+    /* Проблемы */
+    .problems { margin-top: 1.5rem; }
+    .problems h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--danger); }
+    .problem-card {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.6rem;
+      border-left: 4px solid var(--danger);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .problem-card .time { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
 
     footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.8rem; }
   </style>
@@ -199,106 +216,109 @@
 <body>
   <div class="container">
     <header>
-      <h1>Логистика склада — графики и проблемы</h1>
-      <p class="subtitle">Склад 9–19 · Волны отгрузки · Опт · Документы · Водители · РФ · Поставщики</p>
+      <h1>Логистика склада — проблемы</h1>
+      <p class="subtitle">Три узких места и как идёт рабочий день</p>
     </header>
 
-    <div class="legend">
-      <div class="legend-item"><span class="legend-dot" style="background:var(--optoviy)"></span> Оптовые данные</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--sklad)"></span> Склад</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--docs)"></span> Документы</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--drivers)"></span> Водители</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--rf)"></span> Приём РФ</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--suppliers)"></span> Поставщики</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--waves)"></span> Волна отгрузки</div>
-      <div class="legend-item"><span class="legend-dot" style="background:repeating-linear-gradient(-45deg,#f85149,#f85149 2px,transparent 2px 4px)"></span> Перегрузка</div>
-      <div class="legend-item"><span class="legend-dot" style="background:transparent;box-shadow:0 0 0 2px var(--danger)"></span> Сдвиг</div>
+    <div class="teaser">
+      <strong>Суть:</strong> План — выезды в 12:00, 15:00, 18:00. По факту первый выезд в ~13:00, второй в 16–16:30, третий сдвигается. Причины: заказы от опта приходят поздно (пик в 11–12), склад не успевает; в 16–19 накладываются приём из РФ, приём от поставщиков и подготовка на РБ.
     </div>
 
-    <!-- Основной детальный график: 8–20 -->
+    <!-- 1. ТРИ УЗКИХ МЕСТА -->
     <div class="timeline-wrap">
-      <div class="timeline-title">Реальный процесс (8:00–20:00)</div>
+      <div class="hot-title">Три узких места (где всё ломается)</div>
       <div class="time-axis">
-        <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+        <span>8:00</span><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span>
+      </div>
+      <div class="hot-bar">
+        <div class="hot-block" style="left:25%; width:8.33%;">
+          <span>1</span>
+          <span class="sub">11–12</span>
+        </div>
+        <div class="hot-block" style="left:33.33%; width:8.33%;">
+          <span>2</span>
+          <span class="sub">12–13</span>
+        </div>
+        <div class="hot-block" style="left:66.67%; width:25%;">
+          <span>3</span>
+          <span class="sub">16–19</span>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem; font-size:0.9rem; line-height:1.6;">
+        <p><strong>1) 11:00–12:00</strong> — Пик заказов от оптового отдела. Склад не успевает всё собрать к 12:00.</p>
+        <p><strong>2) 12:00–13:00</strong> — Первый выезд планировали на 12:00, выезжаем в ~13:00. Товары и документы не успевают.</p>
+        <p><strong>3) 16:00–19:00</strong> — Всё в одну точку: приём из РФ, приём от поставщиков (привозят водители), подготовка на РБ. Сильная перегрузка.</p>
+      </div>
+    </div>
+
+    <!-- 2. КТО ЧТО ДЕЛАЕТ -->
+    <div class="timeline-wrap">
+      <div class="hot-title">Кто что делает по времени</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--optoviy)"></span> Опт</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--sklad)"></span> Склад</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--rf)"></span> Приём РФ</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--docs)"></span> Документы</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--drivers)"></span> Водители</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--waves)"></span> Выезды</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#e5a442"></span> Поставщики</span>
+      </div>
+      <div class="time-axis">
+        <span>8:00</span><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span>
       </div>
 
-      <!-- Оптовые данные: 9–12, пик 11–12, иногда после 12 на 2-ю волну -->
       <div class="track">
-        <span class="track-label">Оптовые данные</span>
+        <span class="track-label">Оптовый отдел</span>
         <div class="track-bar">
-          <div class="track-block optoviy" style="left:8.33%; width:25%;">9–12</div>
-          <div class="track-block overload" style="left:25%; width:8.33%;" title="Много заказов/опта — склад не успевает">11–12 пик</div>
-          <div class="track-block optoviy" style="left:33.33%; width:8.33%;">после 12 на 2-ю</div>
+          <div class="track-block optoviy" style="left:8.33%; width:25%;">Заказы 9–12</div>
+          <div class="track-block optoviy" style="left:33.33%; width:8.33%;">Иногда после 12</div>
         </div>
       </div>
 
-      <!-- Склад: 9–12 подготовка; 12–15 1-я волна+опт; 15–18 2-я волна, партнёры; 16–16:30 приём поставщиков; overlay 11–12 и 16–19 -->
       <div class="track">
         <span class="track-label">Склад</span>
         <div class="track-bar">
-          <div class="track-block sklad" style="left:8.33%; width:25%;">подготовка заказов 9–12</div>
-          <div class="track-block sklad" style="left:33.33%; width:25%;">12–15: 1-я волна + опт</div>
-          <div class="track-block sklad" style="left:58.33%; width:25%;">15–18: 2-я волна, партнёры</div>
-          <div class="track-block suppliers" style="left:66.67%; width:8.33%;">приём поставщ. 16–16:30</div>
+          <div class="track-block sklad" style="left:8.33%; width:25%;">Подготовка к 1-й волне</div>
+          <div class="track-block sklad" style="left:33.33%; width:25%;">1-я волна + опт на сегодня</div>
+          <div class="track-block sklad" style="left:58.33%; width:25%;">2-я волна, партнёры</div>
+          <div class="track-block suppliers" style="left:66.67%; width:8.33%;">Приём от поставщиков</div>
         </div>
       </div>
 
-      <!-- Документы: 9–12 на 1-ю волну; 16+ допечатка на дневную -->
+      <div class="track">
+        <span class="track-label">Приём из РФ</span>
+        <div class="track-bar">
+          <div class="track-block rf" style="left:33.33%; width:50%;">Приём товаров 12–18</div>
+        </div>
+      </div>
+
       <div class="track">
         <span class="track-label">Документы</span>
         <div class="track-bar">
-          <div class="track-block docs" style="left:8.33%; width:25%;">9–12 подготовка на 1-ю волну</div>
-          <div class="track-block docs" style="left:66.67%; width:12.5%;">допечатка на дневную отгрузку</div>
+          <div class="track-block docs" style="left:8.33%; width:25%;">На 1-ю волну 9–12</div>
+          <div class="track-block docs" style="left:66.67%; width:12.5%;">Допечатка с 16:00</div>
         </div>
       </div>
 
-      <!-- Водители: 10–12 на 1-ю волну; 12:40–13:10 распределение по поставщикам -->
       <div class="track">
-        <span class="track-label">Водители</span>
+        <span class="track-label">Водители (логистика)</span>
         <div class="track-bar">
-          <div class="track-block drivers" style="left:16.67%; width:16.67%;">10–12 распределение на 1-ю волну</div>
-          <div class="track-block drivers" style="left:38.9%; width:5.5%;" title="Инфо по поставщикам 12:40">12:40–13:10 по поставщ.</div>
+          <div class="track-block drivers" style="left:16.67%; width:16.67%;">Распределение на 1-ю волну 10–12</div>
+          <div class="track-block drivers" style="left:38.9%; width:5.5%;" title="Инфо 12:40, 30 мин распределение">Поставщ. 12:40</div>
         </div>
       </div>
 
-      <!-- Приём РФ: 12–18 -->
       <div class="track">
-        <span class="track-label">Приём РФ</span>
+        <span class="track-label">Выезды (волны)</span>
         <div class="track-bar">
-          <div class="track-block rf" style="left:33.33%; width:50%;">12–18 приём товаров на учёт</div>
-        </div>
-      </div>
-
-      <!-- Поставщики: инфо 12:40; приём на складе 16–16:30 (привозят водители) -->
-      <div class="track">
-        <span class="track-label">Поставщики</span>
-        <div class="track-bar">
-          <div class="track-block suppliers" style="left:38.9%; width:5.5%;" title="Информация в логистику">инфо 12:40</div>
-          <div class="track-block suppliers" style="left:66.67%; width:8.33%;">приём 16–16:30, привозят водители</div>
-        </div>
-      </div>
-
-      <!-- Волны: 1-я выезд ~13 (сдвиг); 2-я 16–16:30 (сдвиг); 3-я вечер сдвиг -->
-      <div class="track">
-        <span class="track-label">Волны отгрузки</span>
-        <div class="track-bar">
-          <div class="track-block wave delay" style="left:33.33%; width:8.33%;" title="Окно 12–15, выезд ~13">1-я ~13</div>
-          <div class="track-block wave delay" style="left:66.67%; width:8.33%;" title="План 15, факт 16–16:30">2-я 16–16:30</div>
-          <div class="track-block wave delay" style="left:83.33%; width:8.33%;" title="Вечер, сдвиг">3-я сдвиг</div>
-        </div>
-      </div>
-
-      <!-- Зоны перегрузки склада -->
-      <div class="track">
-        <span class="track-label">Перегрузка склада</span>
-        <div class="track-bar">
-          <div class="track-block overload" style="left:25%; width:8.33%;">11–12 не успевает</div>
-          <div class="track-block overload" style="left:66.67%; width:25%;">16–19 РФ+поставщ.+РБ</div>
+          <div class="track-block wave delay" style="left:33.33%; width:8.33%;">1-я ~13:00</div>
+          <div class="track-block wave delay" style="left:66.67%; width:8.33%;">2-я 16–16:30</div>
+          <div class="track-block wave delay" style="left:83.33%; width:8.33%;">3-я вечер, сдвиг</div>
         </div>
       </div>
     </div>
 
-    <!-- Сравнение волн -->
+    <div class="section-title">План и факт по выездам</div>
     <div class="waves-comparison">
       <div class="waves-box">
         <h3>План</h3>
@@ -308,37 +328,33 @@
       </div>
       <div class="waves-box">
         <h3>Факт</h3>
-        <div class="wave-row fact"><span class="wave-time">~13:00</span> 1-й выезд (товары не готовы)</div>
-        <div class="wave-row fact"><span class="wave-time">16–16:30</span> 2-я (опт не готов, водители не успевают к 15)</div>
-        <div class="wave-row fact"><span class="wave-time">сдвиг</span> 3-я вечер</div>
+        <div class="wave-row fact"><span class="wave-time">~13:00</span> 1-й выезд</div>
+        <div class="wave-row fact"><span class="wave-time">16–16:30</span> 2-я волна</div>
+        <div class="wave-row fact"><span class="wave-time">сдвиг</span> 3-я волна</div>
       </div>
     </div>
 
     <section class="problems">
-      <h2>Основные проблемы</h2>
-
+      <h2>Почему так выходит</h2>
       <div class="problem-card">
-        <strong>11–12: склад не успевает</strong> — при большом количестве заказов и оптовых отгрузок в 11–12 склад не успевает обрабатывать.
-        <div class="time">Данные по опту 9–12, бывают и после 12 на 2-ю волну</div>
+        <strong>11–12: склад не успевает</strong> — много заказов и опта приходит в 11–12, к 12:00 собрать не успеваем.
+        <div class="time">Опт присылает 9–12, бывает и после 12 на 2-ю волну</div>
       </div>
-
       <div class="problem-card">
-        <strong>Первый выезд ~13:00 вместо 12:00</strong> — товары не готовы к 12, выезд смещается. Документы на 1-ю волну 9–12, но ждут готовности товара.
-        <div class="time">Распределение водителей на 1-ю волну 10–12</div>
+        <strong>Первый выезд в 13:00 вместо 12:00</strong> — товары не готовы к 12, документы ждут товар. Водителей распределяем 10–12.
+        <div class="time">План — 12:00</div>
       </div>
-
       <div class="problem-card">
-        <strong>Второй выезд 16–16:30 вместо 15:00</strong> — товары на оптовую отгрузку не готовы, водители не успевают на отгрузку к 15. Инфо по поставщикам приходит в 12:40, 30 мин — распределение водителей по поставщикам; приём от поставщиков 16–16:30, допечатка документов на дневную отгрузку.
-        <div class="time">Поставщиков привозят наши водители</div>
+        <strong>Второй выезд в 16–16:30 вместо 15:00</strong> — опт не готов, водители не успевают к 15. В 12:40 приходит инфо по поставщикам, 30 мин — распределение; в 16–16:30 приём (привозят наши водители), допечатка документов.
+        <div class="time">План — 15:00</div>
       </div>
-
       <div class="problem-card">
-        <strong>Сильная нагрузка 16–19</strong> — принять РФ (12–18) и все товары от поставщиков, плюс подготовить товары на РБ. Наслоение приёма и отгрузки.
-        <div class="time">Приём РФ 12–18; приём поставщиков с 16–16:30</div>
+        <strong>16–19: пиковая нагрузка</strong> — принять из РФ, принять от поставщиков, подготовить на РБ. Всё наслаивается.
+        <div class="time">Приём РФ 12–18, приём поставщиков с 16–16:30</div>
       </div>
     </section>
 
-    <footer>Логистика · Презентация · Netlify</footer>
+    <footer>Логистика · Презентация</footer>
   </div>
 </body>
 </html>
